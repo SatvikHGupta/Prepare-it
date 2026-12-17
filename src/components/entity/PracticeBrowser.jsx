@@ -1,7 +1,7 @@
 'use client';
 import { rememberList, listFromLinks } from '@/lib/client/nav-context';
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import Segmented from '@/components/ui/Segmented';
 import { Select } from '@/components/ui/Dropdown';
 import { DifficultyBadge } from '@/components/ui/Badges';

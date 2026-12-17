@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { loadIndex } from '@/lib/client/index-data';
 import { problemPath } from '@/lib/slug';
 import { DifficultyBadge } from '@/components/ui/Badges';

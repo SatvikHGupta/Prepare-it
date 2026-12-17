@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getManifest } from '@/lib/data/catalog.server.js';
 import { OWNER } from '@/lib/site.js';
 import BrandIcon from '@/components/ui/BrandIcon';

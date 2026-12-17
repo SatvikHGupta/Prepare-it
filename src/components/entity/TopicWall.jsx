@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import Icon from '@/components/ui/Icon';
 
 // every topic as a tile, grouped by domain; the biggest topics in a domain get the biggest tiles

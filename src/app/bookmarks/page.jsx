@@ -2,7 +2,7 @@ import BookmarksView from '@/components/search/BookmarksView';
 import { getManifest, getLabels } from '@/lib/data/catalog.server.js';
 import { pageMeta } from '@/lib/site.js';
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export const metadata = pageMeta({ title: 'Saved problems', description: 'Problems you saved on this device.', path: '/bookmarks', noindex: true });
 
 export default async function BookmarksPage() {

@@ -9,7 +9,7 @@ const MIN = 60 * 1000;
 
 export const getManifest = () =>
   memo('manifest', 5 * MIN, async () => {
-    const m = await readJson('manifest.json', { revalidate: 300 });
+    const m = await readJson('manifest.json', { revalidate: 86400 });
     if (!m) throw new DataError('manifest.json is missing from the data source');
     return m;
   });
@@ -22,10 +22,10 @@ export const getIndexText = (version) =>
     return text;
   }, 4);
 
-export const getEntitiesText = () => memo('entitiestext', 30 * MIN, () => readText('public/search_entities.json', { revalidate: 3600 }), 2);
+export const getEntitiesText = () => memo('entitiestext', 30 * MIN, () => readText('public/search_entities.json', { revalidate: 86400 }), 2);
 
-export const getDims = () => memo('dims', 30 * MIN, () => readJson('public/dims.json', { revalidate: 3600 }));
-export const getTags = () => memo('tags', 30 * MIN, () => readJson('public/tags.json', { revalidate: 3600 }));
+export const getDims = () => memo('dims', 30 * MIN, () => readJson('public/dims.json', { revalidate: 86400 }));
+export const getTags = () => memo('tags', 30 * MIN, () => readJson('public/tags.json', { revalidate: 86400 }));
 
 // one row per problem, normalized; built once per server instance and refreshed every 10 minutes
 export const getCatalog = () =>
@@ -71,7 +71,7 @@ export const getProblemCached = cache(getProblem);
 // kind: company | role | combo | topic | tag
 export async function getEntity(kind, id) {
   if (!isEntityId(id)) return null;
-  return memo(`entity:${kind}:${id}`, 30 * MIN, () => readJson(`public/${kind}/${id}.json`, { revalidate: 3600 }), 600);
+  return memo(`entity:${kind}:${id}`, 30 * MIN, () => readJson(`public/${kind}/${id}.json`, { revalidate: 86400 }), 600);
 }
 
 // problems for an entity page: [[cid, score], ...] -> catalog rows, in score order

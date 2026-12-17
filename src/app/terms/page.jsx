@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { pageMeta } from '@/lib/site.js';
 
 export const metadata = pageMeta({ title: 'Terms of use', description: 'Terms for using Prepare it: practice material is AI-generated, provided as is, and not a guarantee of any interview.', path: '/terms' });

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getManifest, getLabels, getEntity } from '@/lib/data/catalog.server.js';
 import { loadEntityPage } from '@/lib/data/entity-load.server.js';
 import { problemPath } from '@/lib/slug';
@@ -11,7 +11,7 @@ import Icon from '@/components/ui/Icon';
 import JsonLd from '@/components/ui/JsonLd';
 import { ChipLinks } from '@/components/entity/Parts';
 
-export const revalidate = 600;
+export const revalidate = 86400;
 export const metadata = pageMeta({
   title: { absolute: 'Prepare it: practice interview problems by topic, role and company' },
   description: 'Search thousands of free interview practice problems by topic, role, tag and difficulty: coding, system design, SQL, statistics, ML and behavioral. Every problem is AI-generated, original and labelled with how it was checked.',

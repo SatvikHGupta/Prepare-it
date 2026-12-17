@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getEntity } from '@/lib/data/catalog.server.js';
 import { loadEntityPage } from '@/lib/data/entity-load.server.js';
 import { pageMeta } from '@/lib/site.js';
@@ -8,7 +8,7 @@ import { Facts, PracticeSet, TopPicks, AsOf } from '@/components/entity/Parts';
 import Dashboard, { dashboardToc } from '@/components/charts/Dashboard';
 import { NOTICE } from '@/components/entity/format';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];

@@ -1,10 +1,10 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import SearchExplorer from '@/components/search/SearchExplorer';
 import { getManifest, getLabels } from '@/lib/data/catalog.server.js';
 import { pageMeta } from '@/lib/site.js';
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export const metadata = pageMeta({
   title: 'Search interview practice problems',
   description: 'Search and filter interview practice problems by keyword, tag, topic, type, domain, difficulty and how they were checked.',

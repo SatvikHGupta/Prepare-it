@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { pageMeta } from '@/lib/site.js';
 
 export const metadata = pageMeta({ title: 'Privacy', description: 'Prepare it has no accounts, no tracking and no cookies. Saved problems and your theme stay in your own browser.', path: '/privacy' });

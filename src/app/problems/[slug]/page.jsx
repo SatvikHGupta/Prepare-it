@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import Icon from '@/components/ui/Icon';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getProblemCached, getCatalog, getLabels, getTagLookup } from '@/lib/data/catalog.server.js';
@@ -18,7 +18,7 @@ import JsonLd from '@/components/ui/JsonLd';
 import { DifficultyBadge, LevelBadge } from '@/components/ui/Badges';
 
 // pages are built on first visit and cached for an hour, so new data never needs a rebuild
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];

@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import Icon from '@/components/ui/Icon';
 import { useBookmarks } from '@/store/bookmarks.store';
 

@@ -43,7 +43,7 @@ export const viewport = {
 };
 
 // the footer shows the data count: without a schedule a page that has no data of its own keeps the count from build time
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export default function RootLayout({ children }) {
   return (

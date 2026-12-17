@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import ChartCanvas from './ChartCanvas';
 import { Section, LinkList } from '@/components/entity/Parts';
 import Fold from '@/components/ui/Fold';

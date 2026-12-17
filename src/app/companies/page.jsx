@@ -1,9 +1,9 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getLabels } from '@/lib/data/catalog.server.js';
 import { pageMeta } from '@/lib/site.js';
 import CompanyBrowser from '@/components/entity/CompanyBrowser';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata = pageMeta({
   title: 'Company interview practice',
   description: 'Pick a company to see what candidates report about its interviews and get AI-generated practice problems matched to the topics that come up most.',

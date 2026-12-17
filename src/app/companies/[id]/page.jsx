@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import CompanyAbout from '@/components/entity/CompanyAbout';
 import profiles from '@/data/company-profiles.json';
 import companyResearch from '@/data/company-research.json';
@@ -12,7 +12,7 @@ import { Facts, Section, ChipLinks, RailPanel, Monogram, Stepper, PracticeSet, T
 import Dashboard, { dashboardToc } from '@/components/charts/Dashboard';
 import { NOTICE, monthsBetween, monthLabel } from '@/components/entity/format';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];

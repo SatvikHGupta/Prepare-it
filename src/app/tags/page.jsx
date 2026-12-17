@@ -1,9 +1,9 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getLabels, getTags } from '@/lib/data/catalog.server.js';
 import { pageMeta } from '@/lib/site.js';
 import TagsBrowser from '@/components/entity/TagsBrowser';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata = pageMeta({
   title: 'Practice problem tags',
   description: 'Every tag used on Prepare it practice problems. Find a tag, sort by how many problems carry it, or narrow by domain, then open it to see all of its problems.',

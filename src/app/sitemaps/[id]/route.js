@@ -1,7 +1,7 @@
 import { getSitemapUrls, SHARD } from '@/lib/data/sitemap.server.js';
 import { abs } from '@/lib/site.js';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

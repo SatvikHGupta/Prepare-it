@@ -2,7 +2,7 @@ import { getLabels } from '@/lib/data/catalog.server.js';
 import { pageMeta } from '@/lib/site.js';
 import TopicWall from '@/components/entity/TopicWall';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata = pageMeta({
   title: 'All interview practice topics',
   description: 'Every topic with AI-generated interview practice problems, grouped by domain. Bigger tiles mean more problems. Pick a topic to start practicing.',

@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import Icon from '@/components/ui/Icon';
 import Segmented from '@/components/ui/Segmented';
 import Num from '@/components/ui/Num';

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { rememberList, listFromLinks } from '@/lib/client/nav-context';
 import { ListItem } from './ResultCard';
 import { loadIndex } from '@/lib/client/index-data';

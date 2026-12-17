@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import Num from '@/components/ui/Num';
 import { prettify } from '@/lib/data/normalize';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';

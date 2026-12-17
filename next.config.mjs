@@ -28,10 +28,16 @@ const securityHeaders = [
     : []),
 ];
 
+// assistants that fetch for a user get the teaser route; search engines are not listed here
+const AI_ASSISTANTS = '.*(ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|PerplexityBot|Perplexity-User|MistralAI-User|DuckAssistBot|[Mm]eta-[Ee]xternal[Ff]etcher|Amzn-User).*';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async rewrites() {
+    return { beforeFiles: [{ source: '/problems/:slug', has: [{ type: 'header', key: 'user-agent', value: AI_ASSISTANTS }], destination: '/ai/:slug' }] };
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

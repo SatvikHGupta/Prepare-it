@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { fmt, isNum, monthLabel } from './format';
 import { DifficultyBadge } from '@/components/ui/Badges';
 import { problemPath } from '@/lib/slug';

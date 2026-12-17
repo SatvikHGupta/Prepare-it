@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { DifficultyBadge } from '@/components/ui/Badges';
 import BookmarkButton from '@/components/problem/BookmarkButton';
 import { problemPath } from '@/lib/slug';

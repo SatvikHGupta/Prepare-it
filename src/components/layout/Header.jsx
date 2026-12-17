@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import Icon, { LogoMark } from '@/components/ui/Icon';
 import MainNav from './MainNav';
 import MobileMenu from './MobileMenu';

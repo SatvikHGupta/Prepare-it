@@ -1,0 +1,49 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/((?!robots\\.txt).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(GPTBot|ClaudeBot|anthropic-ai|Claude-Web|CCBot|Bytespider|Amazonbot|meta-externalagent|cohere-ai|cohere-training|Diffbot|AI2Bot|MistralAI-Training|ExaBot|ExaSearchBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|PetalBot).*"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/((?!robots\\.txt).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(HeadlessChrome|PhantomJS|python-requests|python-httpx|python-urllib|aiohttp|Scrapy|Go-http-client|node-fetch|axios|okhttp|libwww-perl|Java/|curl/|Wget/).*"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/((?!robots\\.txt).*)",
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/(.*\\.(php|asp|aspx|env|sql)|wp-.*|\\.git.*|\\.env.*)",
+      "mitigate": {
+        "action": "deny"
+      }
+    }
+  ]
+}

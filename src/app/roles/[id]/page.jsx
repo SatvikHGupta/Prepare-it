@@ -7,7 +7,7 @@ import { Facts, ChipLinks, RailPanel, PracticeSet, TopPicks, AsOf } from '@/comp
 import Dashboard, { dashboardToc } from '@/components/charts/Dashboard';
 import { NOTICE } from '@/components/entity/format';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];

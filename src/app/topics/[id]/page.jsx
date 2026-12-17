@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getEntity, getTagById } from '@/lib/data/catalog.server.js';
 import { loadEntityPage } from '@/lib/data/entity-load.server.js';
 import { pageMeta } from '@/lib/site.js';
@@ -7,7 +7,7 @@ import Shell from '@/components/entity/Shell';
 import { Facts, ChipLinks, RailPanel, LearningPath, PracticeSet, TrendSection } from '@/components/entity/Parts';
 import { MixBlocks } from '@/components/entity/MixBlocks';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];

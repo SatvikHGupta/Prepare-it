@@ -1,8 +1,8 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { pageMeta } from '@/lib/site.js';
 import { getManifest } from '@/lib/data/catalog.server.js';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata = pageMeta({
   title: 'How Prepare it works',
   description: 'Where Prepare it problems come from, how each one is checked, what the labels mean and how company pages are built.',

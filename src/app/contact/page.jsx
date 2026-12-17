@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { pageMeta, OWNER } from '@/lib/site.js';
 import Icon from '@/components/ui/Icon';
 import BrandIcon from '@/components/ui/BrandIcon';

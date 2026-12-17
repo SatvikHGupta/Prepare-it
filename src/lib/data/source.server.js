@@ -57,7 +57,7 @@ function rawGet(url, hops = 0) {
 export const dataMode = () => (REMOTE ? 'remote' : 'local');
 
 // returns the file text, or null when the file does not exist
-export async function readText(rel, { version, revalidate = 3600, raw = false } = {}) {
+export async function readText(rel, { version, revalidate = 86400, raw = false } = {}) {
   if (!SAFE.test(rel) || rel.includes('..')) throw new DataError(`bad data path: ${rel}`);
   if (REMOTE) {
     const url = `${REMOTE}/${rel}${version ? `?v=${version}` : ''}`;

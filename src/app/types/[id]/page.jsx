@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { notFound } from 'next/navigation';
 import { getCatalog, getLabels } from '@/lib/data/catalog.server.js';
 import { isEntityId } from '@/lib/slug.js';
@@ -7,7 +7,7 @@ import { prettify } from '@/lib/data/normalize.js';
 import Shell from '@/components/entity/Shell';
 import { ProblemRow } from '@/components/entity/Parts';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];

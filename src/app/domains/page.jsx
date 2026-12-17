@@ -1,10 +1,10 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getLabels } from '@/lib/data/catalog.server.js';
 import { pageMeta } from '@/lib/site.js';
 import Icon from '@/components/ui/Icon';
 import { domainIcon } from '@/components/entity/domain-icon';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata = pageMeta({
   title: 'Interview practice by domain',
   description: 'Browse interview practice problems by domain: coding, SQL, statistics, machine learning, system design and behavioral. Open a domain to see its topics and problems.',

@@ -1,10 +1,10 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getLabels, getEntity } from '@/lib/data/catalog.server.js';
 import { pageMeta, MIN_ROLE_REPORTS } from '@/lib/site.js';
 import { prettify } from '@/lib/data/normalize.js';
 import Toc from '@/components/entity/Toc';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata = pageMeta({
   title: 'Interview practice by role',
   description: 'Interview practice for software engineers, data scientists, ML engineers, product managers and more: the topics reported most for each role and matched practice problems.',

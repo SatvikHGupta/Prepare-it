@@ -6,6 +6,7 @@
 !package.json
 !package-lock.json
 !next.config.mjs
+!vercel.json
 !jsconfig.json
 !README.md
 
