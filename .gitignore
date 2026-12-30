@@ -22,3 +22,10 @@
 !public/
 !public/**
 public/vendor/
+
+!/index.html
+!/vite.config.mjs
+!/wrangler.jsonc
+!/.gitignore
+
+*.bundle

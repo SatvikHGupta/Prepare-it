@@ -3,10 +3,9 @@ import { prepareAsync } from '@/lib/search/engine';
 let indexCache = null;
 let entityCache = null;
 
-// same-origin only: the browser never talks to the data host, which is private
 export function loadIndex(version, labels) {
   if (indexCache?.key === version) return indexCache.p;
-  const p = fetch(`/api/index?v=${encodeURIComponent(version)}`)
+  const p = fetch(`https://prepare-it.pages.dev/data/index/all.json?v=${encodeURIComponent(version)}`)
     .then((r) => {
       if (!r.ok) throw new Error(`index answered ${r.status}`);
       return r.json();
@@ -21,7 +20,7 @@ export function loadIndex(version, labels) {
 
 export function loadEntities() {
   if (entityCache) return entityCache;
-  entityCache = fetch('/api/entities')
+  entityCache = fetch('https://prepare-it.pages.dev/data/public/search_entities.json')
     .then((r) => {
       if (!r.ok) throw new Error(`entities answered ${r.status}`);
       return r.json();

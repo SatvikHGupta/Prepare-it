@@ -7,24 +7,33 @@ export async function sqlTables(row) {
   if (scripts.length < 3 || scripts.some((s) => FORBIDDEN.test(s))) return null;
   let db;
   try {
-    const { DatabaseSync } = await import('node:sqlite');
-    db = new DatabaseSync(':memory:');
+    const [{ default: init }, { default: wasmUrl }] = await Promise.all([import('sql.js'), import('sql.js/dist/sql-wasm.wasm?url')]);
+    const SQL = await init({ locateFile: () => wasmUrl });
+    db = new SQL.Database();
     db.exec(row.schema);
     db.exec(row.data);
-    const names = db.prepare("select name from sqlite_master where type = 'table' and name not like 'sqlite_%' order by name").all();
-    const tables = names.map(({ name }) => {
+    // one statement -> column names and row arrays
+    const run = (sql) => {
+      const st = db.prepare(sql);
+      try {
+        const columns = st.getColumnNames();
+        const rows = [];
+        while (st.step()) rows.push(st.get());
+        return { columns, rows };
+      } finally {
+        st.free();
+      }
+    };
+    const names = run("select name from sqlite_master where type = 'table' and name not like 'sqlite_%' order by name").rows;
+    const tables = names.map(([name]) => {
       const q = `"${name.replace(/"/g, '""')}"`;
-      const st = db.prepare(`select * from ${q} limit 12`);
-      const columns = st.columns().map((c) => c.name);
-      const rows = st.all().map((o) => columns.map((c) => o[c]));
-      const total = db.prepare(`select count(*) as n from ${q}`).get().n;
-      return { name, columns, rows, total };
+      const { columns, rows } = run(`select * from ${q} limit 12`);
+      return { name, columns, rows, total: run(`select count(*) from ${q}`).rows[0][0] };
     });
     let reproduced = false;
     try {
-      const st = db.prepare(row.query);
-      const columns = st.columns().map((c) => c.name);
-      const got = st.all().map((o) => columns.map((c) => norm(o[c])));
+      const { columns, rows } = run(row.query);
+      const got = rows.map((r) => r.map(norm));
       const want = (row.expected?.rows || []).map((r) => r.map(norm));
       const same = JSON.stringify(columns) === JSON.stringify(row.expected?.columns);
       const sort = (a) => a.map((r) => JSON.stringify(r)).sort();
