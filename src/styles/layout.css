@@ -17,7 +17,7 @@
 .icon-btn .count { position: absolute; top: 1px; right: 0; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--accent); color: var(--accent-fg); font-size: 0.68rem; font-weight: 700; line-height: 17px; text-align: center; }
 .menu-btn { display: none; }
 .mobile-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--border); }
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .main-nav, .header-row > .header-search { display: none; }
   .logo { margin-right: 0; }
   .menu-btn { display: inline-flex; }
@@ -33,3 +33,12 @@
 .footer-links a { color: var(--text-muted); text-decoration: none; }
 .footer-links a:hover { color: var(--accent-link); text-decoration: underline; }
 .footer-note { margin: 14px 0 0; max-width: 70ch; }
+
+/* header never wraps: links keep their width, the search box gives up space first */
+.header-row .logo, .header-row .main-nav, .header-row .icon-btn { flex: none; white-space: nowrap; }
+.main-nav a { white-space: nowrap; }
+.header-row > .header-search { flex: 0 1 250px; min-width: 0; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .main-nav { gap: 14px; }
+  .header-row > .header-search kbd { display: none; }
+}
