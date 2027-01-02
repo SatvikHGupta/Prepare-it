@@ -55,9 +55,9 @@ export default async function ProblemPage({ params }) {
   const kind = kindOf(row);
   const typeId = row.type?.id ?? row.type;
   const topicIds = (row.topics || []).map((t) => (typeof t === 'object' ? t.id : t));
-  const [labels, catalog, tagLookup, tables] = await Promise.all([getLabels(), getCatalog(), getTagLookup(), kind === 'sql' ? sqlTables(row) : null]);
+  const [labels, catalog, tagLookup, tables] = await Promise.all([getLabels(), getCatalog().catch(() => null), getTagLookup().catch(() => new Map()), kind === 'sql' ? sqlTables(row) : null]);
   const info = verificationInfo(row.verification, { sqlReproduced: tables?.reproduced });
-  const related = relatedFor({ cid, type: typeId, difficulty: row.difficulty, topics: topicIds, tags: row.tags || [] }, catalog);
+  const related = !catalog ? [] : relatedFor({ cid, type: typeId, difficulty: row.difficulty, topics: topicIds, tags: row.tags || [] }, catalog);
   const self = [problemPath(cid, row.title), row.title];
   const similar = related.map((r) => [problemPath(r.cid, r.title), r.title]);
   const typeLabel = labels.types[typeId] || prettify(typeId);

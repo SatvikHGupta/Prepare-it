@@ -46,7 +46,11 @@ let hl = null;
 
 // must be awaited once before highlightSync is used (markdown rendering does this)
 export async function warmHighlighter() {
-  hl = await ensureHighlighter();
+  try {
+    hl = await ensureHighlighter();
+  } catch {
+    ready = undefined; // try again next time; this time code is shown without colours
+  }
   return hl;
 }
 

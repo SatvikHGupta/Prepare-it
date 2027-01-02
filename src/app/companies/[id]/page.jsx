@@ -35,7 +35,7 @@ const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)
 export default async function CompanyPage({ params }) {
   const { id } = await params;
   const { e, labels, rows, version, lite } = await loadEntityPage('company', id);
-  const fams = await Promise.all((e.families || []).slice(0, 8).map(async ([fam, n]) => ({ fam, n, has: Boolean(await getEntity('combo', `${id}--${fam}`)) })));
+  const fams = await Promise.all((e.families || []).slice(0, 8).map(async ([fam, n]) => ({ fam, n, has: await getEntity('combo', `${id}--${fam}`).then(Boolean, () => true) })));
   const roleItems = fams.map((f) => ({ label: labels.roles[f.fam] || prettify(f.fam), n: f.n, href: f.has ? `/companies/${id}/${f.fam}` : undefined }));
   const reports = new Map((labels.dims.companies || []).map((c) => [c.id, c.n_reports]));
   const similar = (e.similar || []).slice(0, 8).map(([cid]) => ({ label: labels.companies[cid] || prettify(cid), n: reports.has(cid) ? `${reports.get(cid).toLocaleString('en-US')} reports` : undefined, href: `/companies/${cid}` }));

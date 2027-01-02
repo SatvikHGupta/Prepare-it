@@ -17,11 +17,12 @@ export default function NavProgress() {
       const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
       if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
       const url = new URL(a.href, window.location.href);
-      if (url.origin !== window.location.origin || (url.pathname === window.location.pathname && url.search === window.location.search) || url.hash) return;
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname || url.hash) return;
       setState('loading');
     };
-    document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+    // capture phase: the router calls preventDefault on its links, which would otherwise look like a cancelled click
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
   }, []);
   useEffect(() => {
     if (state !== 'done') return undefined;

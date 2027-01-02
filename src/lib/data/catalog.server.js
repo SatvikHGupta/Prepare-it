@@ -74,6 +74,9 @@ export async function getEntity(kind, id) {
   return memo(`entity:${kind}:${id}`, 30 * MIN, () => readJson(`public/${kind}/${id}.json`, { revalidate: 86400 }), 600);
 }
 
+// for extras a page can do without: a blocked or failed file just gives null
+export const getEntityOptional = (kind, id) => getEntity(kind, id).catch(() => null);
+
 // problems for an entity page: [[cid, score], ...] -> catalog rows, in score order
 export function resolvePairs(pairs, catalog) {
   const out = [];

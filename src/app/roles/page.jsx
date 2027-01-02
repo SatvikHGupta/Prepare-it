@@ -1,5 +1,5 @@
 import Link from '@/components/ui/Link';
-import { getLabels, getEntity } from '@/lib/data/catalog.server.js';
+import { getLabels, getEntityOptional } from '@/lib/data/catalog.server.js';
 import { pageMeta, MIN_ROLE_REPORTS } from '@/lib/site.js';
 import { prettify } from '@/lib/data/normalize.js';
 import Toc from '@/components/entity/Toc';
@@ -20,7 +20,7 @@ export default async function RolesPage() {
   const max = Math.max(1, ...roles.map((r) => r.n_reports));
   const featured = roles.filter((r) => r.n_reports > 0).slice(0, 6);
   // the featured roles show their top topics and problem counts, read from each role's own file
-  const detail = Object.fromEntries(await Promise.all(featured.map(async (r) => [r.id, await getEntity('role', r.id)])));
+  const detail = Object.fromEntries(await Promise.all(featured.map(async (r) => [r.id, await getEntityOptional('role', r.id)])));
 
   const groups = new Map();
   for (const r of roles) (groups.get(r.group) || groups.set(r.group, []).get(r.group)).push(r);

@@ -1,78 +1,103 @@
 # Prepare it
 
-Free interview practice. Search practice problems by keyword, topic, question type, domain and difficulty, and see what candidates report publicly about interviews at specific companies and roles.
+**A free platform for interview preparation and practice.**
 
-Every problem says plainly how its answer was checked, and none of them is copied from, or claimed to be asked by, any company.
+Prepare it helps candidates prepare for technical interviews through searchable coding problems and insights into interview experiences across companies and roles.
+
+**Live website:** https://prepare-it.prept.workers.dev
 
 ## Features
 
-**Practice**
-- Search with filters for difficulty, question type, domain, topic, tag and how the answer was checked
-- Three result views (list, table, cards), grouping, sorting, typo suggestions and a random problem
-- Problem pages with a hidden answer and derivation, runnable-style SQL tables, syntax-highlighted code, line-by-line diffs and typeset math
-- Previous and next navigation that follows the list you came from, with `j` and `k` shortcuts
-- Bookmarks saved on the device, no account needed
+### Practice
+- Search interview problems by keyword, topic, question type, domain and difficulty.
+- Filter, sort, group and explore problems with typo suggestions.
+- Discover a random practice problem.
+- Switch between list, table and card layouts.
+- Access detailed problem pages with solutions, code highlighting, SQL examples, diffs and mathematical notation.
+- Navigate between problems using keyboard shortcuts (`j` / `k`).
+- Save bookmarks locally without creating an account.
 
-**Explore**
-- Pages for roles, companies, domains, topics, tags and question types
-- Company pages with the roles and levels people report, the usual interview steps, charts, and a practice set matched to the topics that come up most
+### Explore
+- Browse dedicated pages for companies, roles, domains, topics, tags and question types.
+- Explore publicly reported interview experiences.
+- View company-specific interview stages, role information and charts.
+- Find practice problems matched to particular companies and roles.
 
-**Experience**
-- Light, dark and system modes with a choice of accent colours, all checked for contrast
-- Keyboard friendly: skip link, visible focus, every scrollable block reachable with Tab
-- Respects reduced-motion settings
-- Works on phones: menus and filters become bottom sheets
-- Contact form that opens your own email app; nothing is sent from the page
+### Personalisation and Accessibility
+- Light, dark and system appearance modes.
+- Customisable accent colours.
+- Keyboard-friendly navigation.
+- Responsive layouts for different screen sizes.
+- Reduced-motion support.
+- Contrast-checked theme configurations.
 
-## Tech stack
+## Technology
 
-| Area | Choice |
+| Area | Technology |
 |---|---|
-| Framework | Next.js 16 (App Router, Turbopack) and React 19 |
-| Language | JavaScript and JSX |
-| State | Zustand |
-| Content rendering | marked, KaTeX, Shiki |
-| Charts | Chart.js, loaded only when a chart scrolls into view |
-| Fonts | Fraunces, Instrument Sans, JetBrains Mono (self-hosted) |
-| Testing | Vitest, Testing Library, happy-dom |
-| Linting | ESLint with the Next.js config |
+| Frontend | React 19 |
+| Build Tool | Vite 8 |
+| Routing | React Router 7 |
+| State Management | Zustand |
+| Content Rendering | Marked, KaTeX, Shiki, sql.js |
+| Charts | Chart.js |
+| Typography | Fraunces, Instrument Sans, JetBrains Mono |
+| Hosting | Cloudflare Workers |
 
-## Getting started
+## Getting Started
 
-Requires Node.js 22.13 or newer.
+### Requirements
+
+- Node.js 22.13 or newer
+- npm
+
+### Installation
+
+Clone the repository and install dependencies:
 
 ```bash
+git clone <repository-url>
+cd <project-directory>
 npm ci
+```
+
+### Development
+
+Start the local development server:
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:5173 in your browser.
 
-| Command | Purpose |
+### Available Commands
+
+| Command | Description |
 |---|---|
 | `npm run dev` | Start the development server |
 | `npm run build` | Create a production build |
-| `npm start` | Serve the production build |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the test suite |
+| `npm run preview` | Preview the production build locally |
+| `npm run deploy` | Build and deploy using Wrangler |
 
-## Project structure
+## Deployment
 
-```
-src/
-  app/          routes and metadata
-  components/   ui, layout, problem, entity, search, charts, theme
-  lib/          search engine, rendering (markdown, math, code), helpers
-  theme/        theme engine
-  themes/       modes and accent colours
-  styles/       global stylesheets
-public/         static assets
-```
+The website is hosted on Cloudflare Workers.
 
-## Accessibility
+GitHub pushes are configured to trigger automatic deployments.
 
-Prepare it aims for WCAG 2.1 AA. Colour pairs are validated when the project builds, interactive controls are keyboard operable, charts have a hidden data table for screen readers, and motion is removed for people who ask for reduced motion.
+## Content and Accuracy
 
-## Contact
+Practice problems are AI-generated and include information about how their answers were checked. They are not copied from, or represented as actual questions asked by, any specific company.
 
-Found a mistake in a problem, or want something removed? Use the contact page on the site.
+Interview experience information is presented as publicly reported candidate experiences and should be treated as informational rather than guaranteed interview patterns.
+
+## Feedback
+
+Found an issue, spotted an error or have a suggestion?
+
+Visit the [Contact Page](https://prepare-it.prept.workers.dev/contact).
+
+## Author
+
+**[Satvik Hemant Gupta](https://github.com/SatvikHGupta)**

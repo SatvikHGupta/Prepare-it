@@ -1,4 +1,4 @@
-import { getEntity } from '@/lib/data/catalog.server.js';
+import { getEntity, getEntityOptional } from '@/lib/data/catalog.server.js';
 import { loadEntityPage } from '@/lib/data/entity-load.server.js';
 import { pageMeta, MIN_ROLE_REPORTS } from '@/lib/site.js';
 import { prettify } from '@/lib/data/normalize.js';
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
 export default async function RolePage({ params }) {
   const { id } = await params;
   const { e, labels, rows, version, lite } = await loadEntityPage('role', id);
-  const companies = await Promise.all((e.companies || []).slice(0, 10).map(async ([cid, n]) => ({ cid, n, has: Boolean(await getEntity('combo', `${cid}--${id}`)) })));
+  const companies = await Promise.all((e.companies || []).slice(0, 10).map(async ([cid, n]) => ({ cid, n, has: Boolean(await getEntityOptional('combo', `${cid}--${id}`)) })));
   const roleItems = companies.map((c) => ({ label: labels.companies[c.cid] || prettify(c.cid), n: c.n, href: c.has ? `/companies/${c.cid}/${id}` : `/companies/${c.cid}` }));
   const toc = dashboardToc(e, { roles: roleItems.length > 0, rolesLabel: 'Companies', practice: rows.length > 0, similar: false });
   // related roles that have enough reports to be listed

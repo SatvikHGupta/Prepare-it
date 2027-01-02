@@ -68,7 +68,7 @@ export function DataTable({ columns, rows, caption }) {
       <table>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead>
-          <tr>{columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+          <tr>{columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (

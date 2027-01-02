@@ -109,6 +109,8 @@ export default function SearchExplorer({ version, labels }) {
   useEffect(() => {
     filtersRef.current = filters;
   }, [filters]);
+  // a pending keystroke must not navigate back to search after you have left it
+  useEffect(() => () => clearTimeout(timer.current), []);
   // keep the box in step with back/forward, but never fight the user's own typing
   if (filters.q !== prevQ) {
     setPrevQ(filters.q);

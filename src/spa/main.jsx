@@ -40,8 +40,14 @@ function skeletonFor(dir) {
 }
 
 // a new deploy removes old chunk files, so reload once when one is missing
+// reading sessionStorage throws when the browser blocks site data, so it is never touched unguarded
+const flag = {
+  get: () => { try { return sessionStorage.getItem('reloaded'); } catch { return 'blocked'; } },
+  set: () => { try { sessionStorage.setItem('reloaded', '1'); return true; } catch { return false; } },
+  clear: () => { try { sessionStorage.removeItem('reloaded'); } catch {} },
+};
 const importPage = (load) => load().catch((err) => {
-  if (!sessionStorage.getItem('reloaded')) { sessionStorage.setItem('reloaded', '1'); location.reload(); }
+  if (!flag.get() && flag.set()) location.reload();
   throw err;
 });
 
@@ -65,17 +71,25 @@ function Page({ load, skeleton }) {
         if (!live) return;
         const t = meta?.title;
         document.title = t?.absolute || (t ? `${t} | Prepare it` : 'Prepare it: practice interview problems');
-        sessionStorage.removeItem('reloaded');
+        flag.clear();
         setState({ key, view });
       } catch (err) {
         if (!live) return;
         if (err.kind === 'redirect') navigate(err.to, { replace: true });
-        else if (err.kind === 'notFound') setState({ key, view: <NotFound /> });
+        else if (err.kind === 'notFound') {
+          document.title = 'Page not found | Prepare it';
+          setState({ key, view: <NotFound /> });
+        }
         else setState({ key, error: err });
       }
     })();
     return () => { live = false; };
   }, [key]);
+
+  // a link like /contact#email: the target only exists once the page has rendered
+  useEffect(() => {
+    if (state.key === key && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [state]);
 
   if (state.key !== key) return skeleton;
   if (state.error) return <ErrorView error={state.error} reset={() => location.reload()} />;

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
 
 export default async function TagPage({ params }) {
   const { id } = await params;
-  const [{ e, labels, rows, version, lite }, tagById] = await Promise.all([loadEntityPage('tag', id), getTagById()]);
+  const [{ e, labels, rows, version, lite }, tagById] = await Promise.all([loadEntityPage('tag', id), getTagById().catch(() => new Map())]);
   return (
     <Shell
       crumbs={[{ label: 'Home', href: '/' }, { label: 'Tags', href: '/tags' }, { label: e.label }]}

@@ -12,6 +12,9 @@ export function memo(key, ttlMs, loader, max = 400) {
       throw err;
     });
   store.set(key, { p, exp: now + ttlMs });
-  if (store.size > max) store.delete(store.keys().next().value);
+  // the cap counts only keys of the same kind (shard:, entity:), so a small cache never evicts the manifest
+  const group = key.split(':')[0];
+  const same = [...store.keys()].filter((k) => k.split(':')[0] === group);
+  if (same.length > max) store.delete(same[0]);
   return p;
 }

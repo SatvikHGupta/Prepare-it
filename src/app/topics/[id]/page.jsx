@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
 
 export default async function TopicPage({ params }) {
   const { id } = await params;
-  const [{ e, labels, rows, version, lite }, tagById] = await Promise.all([loadEntityPage('topic', id), getTagById()]);
+  const [{ e, labels, rows, version, lite }, tagById] = await Promise.all([loadEntityPage('topic', id), getTagById().catch(() => new Map())]);
   const tagChip = (tid, n) => {
     const t = tagById.get(tid);
     return { label: t?.label || prettify(tid), href: t?.tier === 1 ? `/tags/${tid}` : undefined, n };
